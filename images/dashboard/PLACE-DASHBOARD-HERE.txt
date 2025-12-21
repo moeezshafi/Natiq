@@ -1,0 +1,22 @@
+📋 DASHBOARD MOCKUP - DROP HERE
+
+Add your SaVo dashboard screenshot to this folder:
+
+Required:
+• dashboard-mockup.png (or .jpg, .webp)
+  - Size: 1600x1000px recommended (16:10 ratio)
+  - Format: PNG or WebP (best quality)
+  - Shows your actual product interface
+  - Remove any sensitive/private information
+  - Use realistic sample data
+
+Tips:
+✓ Take a full screenshot of your dashboard
+✓ Make sure it looks good on dark background
+✓ Highlight key features
+✓ Add subtle shadow/glow for depth (optional)
+✓ Compress image before adding (use tinypng.com)
+
+After adding your dashboard image, update index.html:
+Find the .dashboard-mockup section (around line 110) and add:
+<img src="images/dashboard/dashboard-mockup.png" alt="SaVo Dashboard" loading="lazy">

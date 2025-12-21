@@ -1,0 +1,36 @@
+📋 COMPANY LOGOS - DROP HERE
+
+Add 5 company logos to this folder (for "Trusted by" section):
+
+Required Files:
+1. company1.png (or .svg)
+2. company2.png
+3. company3.png
+4. company4.png
+5. company5.png
+
+Specifications:
+• Size: 150x50px (width x height)
+• Format: SVG or PNG with transparency
+• Style: Monochrome or white versions work best
+• Background: Transparent
+
+Tips:
+✓ Use actual client logos (with permission)
+✓ Keep consistent style across all logos
+✓ Ensure logos are readable at small sizes
+✓ Use high-quality versions
+✓ Compress files (use tinypng.com)
+
+Example Companies (if you need placeholders):
+- Aramco
+- STC (Saudi Telecom)
+- Al Rajhi Bank
+- NEOM
+- Elm Company
+
+After adding logos, update index.html:
+Find the .company-logos section (around line 95) and replace:
+<div class="company-logo">
+    <img src="images/companies/company1.png" alt="Company Name" height="40">
+</div>

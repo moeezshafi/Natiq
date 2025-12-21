@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book a Demo - KalaamiAI كلامي الذكي: Schedule your personalized Arabic AI voice agent demonstration for Saudi businesses">
+    <title>Book a Demo - KalaamiAI كلامي الذكي | Arabic AI Voice Agent</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="book demo, Arabic AI, Saudi Arabia, voice agent demo, كلامي الذكي, حجز عرض تجريبي">
+    <meta name="author" content="KalaamiAI">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Arabic, English">
+    <meta name="geo.region" content="SA">
+    <meta name="geo.country" content="Saudi Arabia">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Book a Demo - KalaamiAI كلامي الذكي">
+    <meta property="og:description" content="Schedule your personalized Arabic AI voice agent demonstration">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kalaamiai.com/demo">
+    <meta property="og:image" content="images/og/kalaamiai-demo-og.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="3d-effects.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Cal.com CSS -->
+    <link href="https://cal.com/embed/embed.css" rel="stylesheet">
+    
+    <!-- Three.js for 3D Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <div class="logo-text-container">
+                            <span class="logo-text-en">KalaamiAI</span>
+                            <span class="logo-text-ar">كلامي الذكي</span>
+                        </div>
+                    </a>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-home">الرئيسية</a></li>
+                    <li><a href="demo.html" class="nav-demo active">احجز عرضاً تجريبياً</a></li>
+                    <li><a href="index.html#features">المميزات</a></li>
+                    <li><a href="index.html#how-it-works">كيف يعمل</a></li>
+                    <li><a href="index.html#use-cases">حالات الاستخدام</a></li>
+                    <li><a href="index.html#testimonials">آراء العملاء</a></li>
+                    <li><a href="index.html#faq">الأسئلة الشائعة</a></li>
+                    <li><a href="demo.html" class="nav-contact active">تواصل معنا</a></li>
+                </ul>
+
+                <button class="btn btn-primary" onclick="scrollToBooking()">
+                    احجز الآن
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Hero Section -->
+    <section class="demo-hero">
+        <div class="container">
+            <div class="demo-hero-content">
+                <div class="demo-hero-text">
+                    <div class="demo-badge">
+                        <span class="badge-new">مجاني</span>
+                        <span class="badge-text">عرض تجريبي شخصي</span>
+                    </div>
+                    
+                    <h1 class="demo-hero-title">
+                        احجز عرضك التجريبي<br>
+                        <span class="gradient-text">لـ KalaamiAI</span>
+                    </h1>
+                    
+                    <p class="demo-hero-description">
+                        جلسة مخصصة مدتها 30 دقيقة مع خبرائنا لاستكشاف كيف يمكن لـ KalaamiAI<br>
+                        تحويل تجربة عملائك السعوديين وزيادة مبيعاتك
+                    </p>
+                    
+                    <div class="demo-benefits-list">
+                        <div class="demo-benefit">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="#10B981" stroke-width="2"/>
+                                <path d="M8 12L11 15L16 9" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>عرض مباشر للذكاء الاصطناعي العربي</span>
+                        </div>
+                        <div class="demo-benefit">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="#10B981" stroke-width="2"/>
+                                <path d="M8 12L11 15L16 9" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>تحليل مخصص لاحتياجات عملك</span>
+                        </div>
+                        <div class="demo-benefit">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="#10B981" stroke-width="2"/>
+                                <path d="M8 12L11 15L16 9" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>خطة تطبيق فورية</span>
+                        </div>
+                        <div class="demo-benefit">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="#10B981" stroke-width="2"/>
+                                <path d="M8 12L11 15L16 9" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>دعم كامل باللغة العربية</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="demo-hero-visual">
+                    <div class="demo-preview-card">
+                        <div class="demo-preview-header">
+                            <div class="demo-preview-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span class="demo-preview-title">KalaamiAI Demo</span>
+                        </div>
+                        <div class="demo-preview-content">
+                            <div class="demo-chat-bubble user">
+                                <span>مرحباً، أريد معلومات عن منتجاتكم</span>
+                            </div>
+                            <div class="demo-chat-bubble ai">
+                                <span>أهلاً وسهلاً! سعيد بخدمتك. دعني أساعدك في العثور على المنتج المناسب لاحتياجاتك</span>
+                            </div>
+                            <div class="demo-chat-bubble user">
+                                <span>شكراً، أحتاج موعد مع فريق المبيعات</span>
+                            </div>
+                            <div class="demo-chat-bubble ai typing">
+                                <span>بالطبع! سأحجز لك موعد مع أفضل مستشار متاح...</span>
+                                <div class="typing-indicator">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Features Section -->
+    <section class="demo-features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ماذا ستحصل في العرض التجريبي؟</h2>
+                <p class="section-description">
+                    جلسة شاملة مصممة خصيصاً لفهم احتياجات عملك وإظهار قوة KalaamiAI
+                </p>
+            </div>
+            
+            <div class="demo-features-grid">
+                <div class="demo-feature-card">
+                    <div class="demo-feature-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="20" fill="url(#demo-feature-1)" opacity="0.2"/>
+                            <path d="M20 18L28 24L20 30V18Z" fill="url(#demo-feature-1)"/>
+                            <defs>
+                                <linearGradient id="demo-feature-1" x1="0" y1="0" x2="48" y2="48">
+                                    <stop offset="0%" stop-color="#6366F1"/>
+                                    <stop offset="100%" stop-color="#8B5CF6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>عرض مباشر للمنصة</h3>
+                    <p>شاهد KalaamiAI وهو يتفاعل مع العملاء باللهجة السعودية في الوقت الفعلي</p>
+                    <div class="demo-feature-time">15 دقيقة</div>
+                </div>
+                
+                <div class="demo-feature-card">
+                    <div class="demo-feature-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="12" y="12" width="24" height="24" rx="4" fill="url(#demo-feature-2)" opacity="0.2"/>
+                            <path d="M18 20H30M18 24H30M18 28H26" stroke="url(#demo-feature-2)" stroke-width="2"/>
+                            <defs>
+                                <linearGradient id="demo-feature-2" x1="0" y1="0" x2="48" y2="48">
+                                    <stop offset="0%" stop-color="#8B5CF6"/>
+                                    <stop offset="100%" stop-color="#EC4899"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>تحليل احتياجات العمل</h3>
+                    <p>نناقش تحديات خدمة العملاء الحالية ونحدد الفرص للتحسين</p>
+                    <div class="demo-feature-time">10 دقائق</div>
+                </div>
+                
+                <div class="demo-feature-card">
+                    <div class="demo-feature-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 12V24L32 28" stroke="url(#demo-feature-3)" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="24" cy="24" r="12" stroke="url(#demo-feature-3)" stroke-width="2" opacity="0.3"/>
+                            <defs>
+                                <linearGradient id="demo-feature-3" x1="0" y1="0" x2="48" y2="48">
+                                    <stop offset="0%" stop-color="#06B6D4"/>
+                                    <stop offset="100%" stop-color="#3B82F6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>خطة التطبيق</h3>
+                    <p>نضع خطة مخصصة لتطبيق KalaamiAI في عملك مع جدول زمني واضح</p>
+                    <div class="demo-feature-time">5 دقائق</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendly Booking Section -->
+    <section class="calendly-section" id="booking">
+        <div class="container">
+            <div class="calendly-container">
+                <div class="calendly-header">
+                    <h2>احجز موعدك الآن</h2>
+                    <p>اختر الوقت المناسب لك من التقويم أدناه</p>
+                </div>
+                
+                <!-- Cal.com inline widget -->
+                <div class="cal-inline" 
+                     data-cal-link="arabic-ai-voice-agent"
+                     style="min-width:320px;height:700px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-info-grid">
+                <div class="contact-info-card">
+                    <div class="contact-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M22 2H10C8.9 2 8 2.9 8 4V28C8 29.1 8.9 30 10 30H22C23.1 30 24 29.1 24 28V4C24 2.9 23.1 2 22 2Z" stroke="#6366F1" stroke-width="2"/>
+                            <path d="M16 26H16.01" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>اتصل بنا</h3>
+                    <p>+966 53 123 5255</p>
+                    <span>متاح 24/7</span>
+                </div>
+                
+                <div class="contact-info-card">
+                    <div class="contact-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M4 4H28C29.1 4 30 4.9 30 6V26C30 27.1 29.1 28 28 28H4C2.9 28 2 27.1 2 26V6C2 4.9 2.9 4 4 4Z" stroke="#6366F1" stroke-width="2"/>
+                            <path d="M30 6L16 17L2 6" stroke="#6366F1" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>راسلنا</h3>
+                    <p>contact@kalaamiai.com</p>
+                    <span>رد خلال ساعة واحدة</span>
+                </div>
+                
+                <div class="contact-info-card">
+                    <div class="contact-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 2C12.13 2 9 5.13 9 9C9 14.25 16 30 16 30S23 14.25 23 9C23 5.13 19.87 2 16 2Z" stroke="#6366F1" stroke-width="2"/>
+                            <circle cx="16" cy="9" r="3" stroke="#6366F1" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>موقعنا</h3>
+                    <p>الرياض، المملكة العربية السعودية</p>
+                    <span>مكتب رئيسي</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-text-container">
+                            <span class="logo-text-en">KalaamiAI</span>
+                            <span class="logo-text-ar">كلامي الذكي</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        حوّل تجربة عملائك مع حلول صوتية مدعومة بالذكاء الاصطناعي. متاح 24/7، يتحدث عدة لهجات، ويقدم خدمة استثنائية.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">الموارد</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#use-cases">حالات الاستخدام</a></li>
+                        <li><a href="demo.html">معاينة المنصة</a></li>
+                        <li><a href="#">مقارنة</a></li>
+                        <li><a href="#">الوصول للـ API</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">الشركة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">الوظائف</a></li>
+                        <li><a href="#">الصحافة</a></li>
+                        <li><a href="demo.html">تواصل معنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-title">تواصل معنا</h4>
+                    <ul class="footer-contact">
+                        <li>الرياض، المملكة العربية السعودية</li>
+                        <li>+966 53 123 5255</li>
+                        <li>contact@kalaamiai.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2025 KalaamiAI - كلامي الذكي. جميع الحقوق محفوظة. صنع في السعودية 🇸🇦</p>
+                <div class="footer-legal">
+                    <a href="#">شروط الخدمة</a>
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">الأمان</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating shapes for 3D effect -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <!-- Cal.com JavaScript -->
+    <script type="text/javascript">
+        (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.q = cal.q || []; p(cal, ar); return; } }; C.Cal.ns = {}; C.Cal.q = C.Cal.q || []; d.head.appendChild(d.createElement("script")).src = A; })(window, "https://cal.com/embed/embed.js", "Cal");
+        Cal("init", {origin:"https://cal.com"});
+        Cal("inline", {
+            elementOrSelector:".cal-inline",
+            calLink: "arabic-ai-voice-agent"
+        });
+    </script>
+    
+    <script src="script.js"></script>
+    <script src="three-scene.js"></script>
+    
+    <script>
+        function scrollToBooking() {
+            document.getElementById('booking').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+    </script>
+</body>
+</html>

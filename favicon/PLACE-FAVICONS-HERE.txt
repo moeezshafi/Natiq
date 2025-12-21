@@ -1,0 +1,52 @@
+📋 FAVICON FILES - DROP HERE
+
+Add favicon files for browser tabs and bookmarks:
+
+Required Files:
+1. favicon.ico (multi-size: 16x16, 32x32, 48x48)
+2. favicon-16x16.png
+3. favicon-32x32.png
+4. apple-touch-icon.png (180x180px - for iOS)
+
+The Easiest Way - Use a Generator:
+🌟 Recommended: https://realfavicongenerator.net/
+
+Steps:
+1. Go to realfavicongenerator.net
+2. Upload your SaVo logo (minimum 260x260px)
+3. Customize options (colors, margins)
+4. Download the generated package
+5. Extract all files to this folder
+6. Copy the <head> code they provide
+
+Manual Creation:
+If you want to create manually:
+• Start with high-res logo (512x512px minimum)
+• Use Photoshop, GIMP, or online editor
+• Create square versions
+• Export at different sizes
+
+What Makes a Good Favicon:
+✓ Simple, recognizable at tiny sizes
+✓ Use SaVo brand colors
+✓ Icon-only (no text at 16x16)
+✓ High contrast
+✓ Centered design
+
+After adding favicons, update index.html <head> section:
+
+<link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+
+Advanced (optional):
+• site.webmanifest (PWA support)
+• browserconfig.xml (Windows tiles)
+• Multiple sizes for better quality
+
+Test Your Favicons:
+• Check in multiple browsers
+• Test bookmark appearance
+• Verify iOS home screen icon
+• Clear cache if not updating

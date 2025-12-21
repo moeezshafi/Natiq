@@ -1,0 +1,45 @@
+📋 TESTIMONIAL PHOTOS - DROP HERE
+
+Add 6 customer/testimonial photos to this folder:
+
+Required Files (matching the testimonials in your content):
+1. ahmed.jpg - Ahmed Al-Rashid (CEO, Dubai TechFlow)
+2. khalid.jpg - Khalid Al-Mansouri (Operations Director)
+3. fatima.jpg - Dr. Fatima El-Sharif (Medical Director)
+4. marwan.jpg - Marwan Khoury (Managing Partner)
+5. aicha.jpg - Aicha Benali (Customer Experience Head)
+6. abdullah.jpg - Abdullah Al-Thani (Digital Innovation Director)
+
+Specifications:
+• Size: 400x400px (square/circle crop)
+• Format: JPG or WebP
+• Style: Professional headshots
+• Quality: High resolution
+• File size: Compress to < 100KB each
+
+Options if you don't have real photos:
+1. Use stock photos:
+   - Unsplash.com (free, high quality)
+   - Pexels.com (free)
+   - Search: "professional headshot", "business portrait"
+
+2. Use AI-generated faces:
+   - Generated.photos
+   - ThisPersonDoesNotExist.com
+
+3. Use placeholder illustrations:
+   - UI Faces
+   - Avataaars Generator
+
+Tips:
+✓ Choose diverse, professional-looking individuals
+✓ Consistent style across all photos
+✓ Good lighting and quality
+✓ Headshot/portrait style (not full body)
+✓ Neutral or professional backgrounds
+
+After adding photos, update index.html:
+Find .author-avatar sections (around line 620) and replace:
+<div class="author-avatar">
+    <img src="images/testimonials/ahmed.jpg" alt="Ahmed Al-Rashid">
+</div>

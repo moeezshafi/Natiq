@@ -1,0 +1,454 @@
+/* ============================================
+   Enhanced 3D Effects & Advanced Glassmorphism
+   ============================================ */
+
+/* Enhanced Body Background */
+body {
+    background:
+        radial-gradient(ellipse at top, rgba(99, 102, 241, 0.2) 0%, transparent 40%),
+        radial-gradient(ellipse at bottom, rgba(139, 92, 246, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 30%),
+        #0A0A1E;
+    background-attachment: fixed;
+}
+
+/* Enhanced Glassmorphism Cards */
+.glass-card,
+.feature-card,
+.step-card,
+.benefit-item,
+.testimonial-card {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1),
+        0 0 60px rgba(99, 102, 241, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glass Card Shimmer Effect */
+.glass-card::after,
+.feature-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.05),
+        transparent
+    );
+    transform: rotate(45deg);
+    animation: shimmer 8s infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% {
+        transform: rotate(45deg) translateY(-100%);
+    }
+    50% {
+        transform: rotate(45deg) translateY(100%);
+    }
+}
+
+/* Enhanced Dashboard Mockup - 3D Depth */
+.dashboard-mockup {
+    transform-style: preserve-3d;
+    perspective: 1500px;
+    background: linear-gradient(
+        135deg,
+        rgba(26, 26, 62, 0.8) 0%,
+        rgba(42, 42, 94, 0.6) 100%
+    );
+    backdrop-filter: blur(40px) saturate(200%);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(99, 102, 241, 0.3),
+        inset 0 2px 10px rgba(255, 255, 255, 0.05);
+}
+
+.dashboard-mockup:hover {
+    box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.6),
+        0 0 120px rgba(99, 102, 241, 0.4),
+        inset 0 2px 10px rgba(255, 255, 255, 0.08);
+}
+
+/* 3D Stat Cards with Depth */
+.stat-card {
+    transform-style: preserve-3d;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(99, 102, 241, 0.1),
+        rgba(139, 92, 246, 0.1)
+    );
+    border-radius: inherit;
+    transform: translateZ(-10px);
+    transition: transform 0.5s ease;
+}
+
+.stat-card:hover::before {
+    transform: translateZ(-20px);
+}
+
+.stat-card:hover {
+    transform: translateZ(30px);
+}
+
+/* Enhanced Feature Cards with 3D */
+.feature-card {
+    transform-style: preserve-3d;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feature-card:hover {
+    transform: translateZ(40px) rotateX(2deg) rotateY(2deg);
+    box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.4),
+        0 0 100px rgba(99, 102, 241, 0.3),
+        inset 0 2px 10px rgba(255, 255, 255, 0.1);
+}
+
+.feature-icon {
+    transform-style: preserve-3d;
+    transform: translateZ(20px);
+}
+
+.feature-title {
+    transform: translateZ(10px);
+}
+
+.feature-description {
+    transform: translateZ(5px);
+}
+
+/* Advanced Button with 3D Press Effect */
+.btn {
+    transform-style: preserve-3d;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    border-radius: inherit;
+    transform: translateZ(-4px);
+    opacity: 0.6;
+    filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px) translateZ(10px);
+}
+
+.btn:hover::after {
+    transform: translateZ(-8px);
+    opacity: 0.8;
+}
+
+.btn:active {
+    transform: translateY(-1px) translateZ(2px);
+}
+
+/* Particle Container */
+#particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Glossy Sphere Effect (CSS fallback) */
+.glossy-sphere {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(99, 102, 241, 0.6) 30%,
+        rgba(26, 26, 62, 0.9) 100%
+    );
+    box-shadow:
+        inset 0 0 60px rgba(255, 255, 255, 0.2),
+        inset 20px 20px 40px rgba(0, 0, 0, 0.3),
+        0 0 80px rgba(99, 102, 241, 0.4);
+    position: absolute;
+    animation: float-sphere 6s ease-in-out infinite;
+}
+
+@keyframes float-sphere {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(180deg);
+    }
+}
+
+/* Enhanced Hero Section with 3D */
+.hero {
+    perspective: 2000px;
+    transform-style: preserve-3d;
+}
+
+.hero-title {
+    transform-style: preserve-3d;
+    animation: float-title 4s ease-in-out infinite;
+}
+
+@keyframes float-title {
+    0%, 100% {
+        transform: translateZ(0);
+    }
+    50% {
+        transform: translateZ(30px);
+    }
+}
+
+/* 3D Navigation Bar */
+.navbar {
+    transform-style: preserve-3d;
+    backdrop-filter: blur(30px) saturate(180%);
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Metallic Torus Ring (CSS) */
+.metallic-ring {
+    width: 150px;
+    height: 150px;
+    border: 40px solid;
+    border-radius: 50%;
+    border-color:
+        rgba(139, 92, 246, 0.8)
+        rgba(99, 102, 241, 0.6)
+        rgba(139, 92, 246, 0.4)
+        rgba(99, 102, 241, 0.2);
+    box-shadow:
+        inset 0 0 40px rgba(139, 92, 246, 0.4),
+        0 0 60px rgba(99, 102, 241, 0.3);
+    animation: rotate-ring 10s linear infinite;
+    position: absolute;
+}
+
+@keyframes rotate-ring {
+    from {
+        transform: rotateY(0deg) rotateX(45deg);
+    }
+    to {
+        transform: rotateY(360deg) rotateX(45deg);
+    }
+}
+
+/* Glass Cone Shape (CSS) */
+.glass-cone {
+    width: 0;
+    height: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-bottom: 150px solid rgba(26, 26, 62, 0.7);
+    position: absolute;
+    filter:
+        drop-shadow(0 0 40px rgba(99, 102, 241, 0.3))
+        drop-shadow(inset 0 0 20px rgba(255, 255, 255, 0.1));
+    animation: rotate-cone 8s linear infinite;
+}
+
+@keyframes rotate-cone {
+    from {
+        transform: rotateZ(0deg) rotateY(20deg);
+    }
+    to {
+        transform: rotateZ(360deg) rotateY(20deg);
+    }
+}
+
+/* Hexagon Shape */
+.hexagon {
+    width: 100px;
+    height: 57.74px;
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.6), rgba(139, 92, 246, 0.6));
+    position: absolute;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    box-shadow:
+        0 0 60px rgba(236, 72, 153, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+    animation: float-hexagon 7s ease-in-out infinite;
+}
+
+@keyframes float-hexagon {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-40px) rotate(180deg);
+    }
+}
+
+/* Glow Pulse Effect */
+@keyframes glow-pulse {
+    0%, 100% {
+        box-shadow:
+            0 0 20px rgba(99, 102, 241, 0.3),
+            0 0 40px rgba(139, 92, 246, 0.2);
+    }
+    50% {
+        box-shadow:
+            0 0 40px rgba(99, 102, 241, 0.6),
+            0 0 80px rgba(139, 92, 246, 0.4);
+    }
+}
+
+.glow {
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Advanced Text Glow */
+.gradient-text {
+    text-shadow:
+        0 0 30px rgba(99, 102, 241, 0.5),
+        0 0 60px rgba(139, 92, 246, 0.3);
+}
+
+/* 3D FAQ Items */
+.faq-item {
+    transform-style: preserve-3d;
+    transition: all 0.4s ease;
+}
+
+.faq-item:hover {
+    transform: translateX(10px) translateZ(10px);
+}
+
+/* Enhanced CTA Section with Depth */
+.cta-content {
+    transform-style: preserve-3d;
+    backdrop-filter: blur(40px) saturate(200%);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.4),
+        0 0 100px rgba(99, 102, 241, 0.3),
+        inset 0 2px 10px rgba(255, 255, 255, 0.1);
+}
+
+.cta-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.2) 0%,
+        transparent 70%
+    );
+    animation: pulse-glow 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Reflection Effect */
+.reflection {
+    position: relative;
+}
+
+.reflection::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.05) 0%,
+        transparent 50%
+    );
+    transform: scaleY(-1);
+    opacity: 0.3;
+}
+
+/* Depth Shadow Layer */
+.depth-layer {
+    position: relative;
+}
+
+.depth-layer::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: -10px;
+    bottom: -10px;
+    background: inherit;
+    filter: blur(20px);
+    opacity: 0.3;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+/* Performance Optimizations */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* GPU Acceleration */
+.glass-card,
+.feature-card,
+.dashboard-mockup,
+.btn,
+.stat-card {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}

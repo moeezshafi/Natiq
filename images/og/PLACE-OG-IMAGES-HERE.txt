@@ -1,0 +1,53 @@
+📋 SOCIAL MEDIA PREVIEW IMAGES - DROP HERE
+
+Add Open Graph (OG) images for social media sharing:
+
+Required Files:
+1. og-image.jpg
+   - Size: 1200x630px
+   - Format: JPG
+   - Usage: Facebook, LinkedIn sharing preview
+
+2. twitter-card.jpg
+   - Size: 1200x600px
+   - Format: JPG
+   - Usage: Twitter sharing preview
+
+What to Include:
+• SaVo logo
+• Tagline: "Revolutionizing Arabic Sales Conversations"
+• Key visual (AI/voice theme)
+• Brand colors (purple, blue gradient)
+• Clear, readable text
+
+Design Tools:
+1. Canva.com (easiest - has templates)
+   - Search: "Facebook OG image template"
+   - Search: "Twitter card template"
+
+2. Figma.com (free design tool)
+   - More control, professional results
+
+3. Photoshop/GIMP (advanced)
+
+Template Ideas:
+✓ SaVo logo + gradient background + tagline
+✓ Dashboard screenshot + overlay with text
+✓ AI/tech illustration + SaVo branding
+✓ Statistics (400M+ users, 5x conversion, 95% accuracy)
+
+Tips:
+✓ Keep text large and readable (mobile preview is small)
+✓ Use high contrast
+✓ Include SaVo branding
+✓ Test how it looks when shared
+✓ Optimize file size (< 300KB)
+
+After adding OG images, update index.html <head> section:
+<meta property="og:image" content="images/og/og-image.jpg">
+<meta property="twitter:image" content="images/og/twitter-card.jpg">
+
+Test your OG images:
+• Facebook: developers.facebook.com/tools/debug/
+• Twitter: cards-dev.twitter.com/validator
+• LinkedIn: linkedin.com/post-inspector/

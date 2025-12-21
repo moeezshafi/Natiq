@@ -1,0 +1,17 @@
+📋 LOGO FILES - DROP HERE
+
+Add your SaVo logo files to this folder:
+
+Required:
+• logo.svg (preferred) OR logo.png
+  - Size: 200x200px minimum
+  - Format: SVG or PNG with transparency
+  - Must work on dark backgrounds
+
+Optional:
+• logo-white.svg (white version for dark backgrounds)
+• logo-icon.svg (icon only, no text)
+
+After adding your logo, update index.html:
+Replace line ~17 with:
+<img src="images/logo/logo.svg" alt="SaVo Logo" width="32" height="32">

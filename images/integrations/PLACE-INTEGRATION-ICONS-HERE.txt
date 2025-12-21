@@ -1,0 +1,40 @@
+📋 INTEGRATION ICONS - DROP HERE
+
+Add 8 integration service icons to this folder:
+
+Suggested Services:
+1. salesforce.png - CRM integration
+2. hubspot.png - Marketing automation
+3. slack.png - Team communication
+4. teams.png - Microsoft Teams
+5. zapier.png - Workflow automation
+6. calendar.png - Google Calendar
+7. zoom.png - Video conferencing
+8. whatsapp.png - WhatsApp Business
+
+Specifications:
+• Size: 80x80px (square)
+• Format: PNG or SVG
+• Style: Official brand icons
+• Background: Can be colored or transparent
+
+Where to Get Official Icons:
+• Salesforce: salesforce.com/company/news-press/media-resources/
+• HubSpot: hubspot.com/brand-assets
+• Slack: slack.com/media-kit
+• Microsoft: microsoft.com/en-us/legal/intellectualproperty/trademarks
+• Zapier: zapier.com/brand
+• Google: about.google/brand-resource-center/
+• Zoom: zoom.us/brandguidelines
+• WhatsApp: whatsapp.com/brand
+
+Alternative: Use icon packs
+• Flaticon.com (search for brand icons)
+• Icons8.com
+• Iconfinder.com
+
+After adding icons, update index.html:
+Find the .integration-logos section (around line 580) and replace:
+<div class="integration-icon" style="background: gradient...">
+    <img src="images/integrations/salesforce.png" alt="Salesforce" width="48" height="48">
+</div>
