@@ -1,255 +1,285 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent } from "@/components/ui/card";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
-import { useToast } from "@/hooks/use-toast";
-import { Calendar, Clock, Globe, Loader2 } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useMutation } from "@tanstack/react-query";
-
-const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Invalid email address"),
-  company: z.string().min(2, "Company name is required"),
-  phone: z.string().min(10, "Phone number is required"),
-  message: z.string().optional(),
-});
-
-type FormData = z.infer<typeof formSchema>;
+import { 
+  Calendar, Clock, Globe, Phone, CheckCircle2, 
+  Shield, Mic, Users, Building2, Star, ArrowRight,
+  Video, MessageCircle, Zap, Target
+} from "lucide-react";
+import { useEffect } from "react";
 
 export default function BookDemo() {
-  const { toast } = useToast();
-  
-  const form = useForm<FormData>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      company: "",
-      phone: "",
-      message: "",
-    },
-  });
+  const { t, isRTL } = useLanguage();
 
-  const submitDemoRequest = useMutation({
-    mutationFn: async (data: FormData) => {
-      const response = await fetch('/api/demo-requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || 'Failed to submit request');
+  useEffect(() => {
+    // Load Cal.com embed script
+    const script = document.createElement('script');
+    script.src = 'https://app.cal.com/embed/embed.js';
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      // Cleanup script when component unmounts
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
       }
-      
-      return response.json();
-    },
-    onSuccess: () => {
-      toast({
-        title: "Request Sent!",
-        description: "We'll be in touch shortly to schedule your demo.",
-      });
-      form.reset();
-    },
-    onError: (error: Error) => {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to submit request. Please try again.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  function onSubmit(values: FormData) {
-    submitDemoRequest.mutate(values);
-  }
+    };
+  }, []);
 
   return (
-    <div className="min-h-screen bg-black text-foreground">
+    <div className="min-h-screen bg-black text-foreground overflow-x-hidden">
       <Navbar />
-      
-      <div className="pt-32 pb-20 px-4 md:px-8">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="space-y-8"
+
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 px-4 md:px-8 overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-blue-600/20 blur-[120px] rounded-full opacity-50 pointer-events-none" />
+        
+        <div className="max-w-7xl mx-auto text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl font-display font-bold leading-tight text-white">
-              Experience the power of <span className="text-blue-500">Natiq</span>
+            <motion.div 
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm font-medium backdrop-blur-md mb-8"
+              whileHover={{ scale: 1.05, borderColor: "rgba(59, 130, 246, 0.5)" }}
+            >
+              <Video className="h-4 w-4 text-blue-400" />
+              <span className="text-gray-300">{isRTL ? "عرض مباشر" : "Live Demo"}</span>
+            </motion.div>
+
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight mb-6">
+              <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60">
+                {t('demo.title')}
+              </span>
             </h1>
-            <p className="text-xl text-gray-400">
-              Book a personalized demo to see how our Arabic AI agents can transform your customer experience and boost sales.
-            </p>
             
-            <div className="space-y-6 pt-6">
-              <div className="flex items-start gap-4">
-                <div className="bg-blue-500/10 p-3 rounded-lg">
-                  <Globe className="w-6 h-6 text-blue-500" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg text-white">Native Arabic Support</h3>
-                  <p className="text-gray-400">Test our 15+ dialects live.</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-4">
-                <div className="bg-blue-500/10 p-3 rounded-lg">
-                  <Calendar className="w-6 h-6 text-blue-500" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg text-white">Smart Scheduling</h3>
-                  <p className="text-gray-400">See how we automate your calendar.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="bg-blue-500/10 p-3 rounded-lg">
-                  <Clock className="w-6 h-6 text-blue-500" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg text-white">24/7 Efficiency</h3>
-                  <p className="text-gray-400">Learn about our always-on capabilities.</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            <Card className="glass-card border-white/10">
-              <CardContent className="p-8">
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                    <div className="grid grid-cols-2 gap-4">
-                      <FormField
-                        control={form.control}
-                        name="name"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-white">Name</FormLabel>
-                            <FormControl>
-                              <Input 
-                                placeholder="John Doe" 
-                                {...field} 
-                                className="bg-black/20 border-white/10 text-white placeholder:text-gray-500"
-                                disabled={submitDemoRequest.isPending}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="phone"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-white">Phone</FormLabel>
-                            <FormControl>
-                              <Input 
-                                placeholder="+966..." 
-                                {...field} 
-                                className="bg-black/20 border-white/10 text-white placeholder:text-gray-500"
-                                disabled={submitDemoRequest.isPending}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-white">Work Email</FormLabel>
-                          <FormControl>
-                            <Input 
-                              type="email"
-                              placeholder="john@company.com" 
-                              {...field} 
-                              className="bg-black/20 border-white/10 text-white placeholder:text-gray-500"
-                              disabled={submitDemoRequest.isPending}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="company"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-white">Company</FormLabel>
-                          <FormControl>
-                            <Input 
-                              placeholder="Company Name" 
-                              {...field} 
-                              className="bg-black/20 border-white/10 text-white placeholder:text-gray-500"
-                              disabled={submitDemoRequest.isPending}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="message"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-white">Message (Optional)</FormLabel>
-                          <FormControl>
-                            <Textarea 
-                              placeholder="Tell us about your needs..." 
-                              {...field} 
-                              className="bg-black/20 border-white/10 min-h-[100px] text-white placeholder:text-gray-500"
-                              disabled={submitDemoRequest.isPending}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <Button 
-                      type="submit" 
-                      className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold h-12 text-lg"
-                      disabled={submitDemoRequest.isPending}
-                    >
-                      {submitDemoRequest.isPending ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Sending...
-                        </>
-                      ) : (
-                        'Schedule Demo'
-                      )}
-                    </Button>
-                  </form>
-                </Form>
-              </CardContent>
-            </Card>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto mb-8 leading-relaxed">
+              {t('demo.subtitle')}
+            </p>
           </motion.div>
         </div>
-      </div>
+      </section>
+
+      {/* Demo Booking Section */}
+      <section className="py-20 px-4 md:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16">
+            {/* Cal.com Booking Widget */}
+            <motion.div
+              initial={{ opacity: 0, x: isRTL ? 50 : -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <div>
+                <h2 className="text-3xl font-bold text-white mb-4">{t('demo.bookDemo')}</h2>
+                <p className="text-gray-400">
+                  {isRTL 
+                    ? "احجز عرضاً شخصياً مدته 30 دقيقة مع خبرائنا"
+                    : "Book a personalized 30-minute demo with our experts"
+                  }
+                </p>
+              </div>
+
+              {/* Cal.com Embed */}
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 min-h-[600px]">
+                <div 
+                  data-cal-link="arabic-ai-voice-agent"
+                  data-cal-config='{"layout":"month_view","theme":"dark"}'
+                  style={{ width: '100%', height: '100%', overflow: 'scroll' }}
+                >
+                  {/* Fallback content while Cal.com loads */}
+                  <div className="flex items-center justify-center h-96">
+                    <div className="text-center">
+                      <Calendar className="h-12 w-12 text-blue-400 mx-auto mb-4 animate-pulse" />
+                      <p className="text-gray-400">
+                        {isRTL ? "جاري تحميل التقويم..." : "Loading calendar..."}
+                      </p>
+                      <p className="text-sm text-gray-500 mt-2">
+                        <a 
+                          href="https://cal.com/arabic-ai-voice-agent" 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-blue-400 hover:text-blue-300 underline"
+                        >
+                          {isRTL ? "افتح في نافذة جديدة" : "Open in new window"}
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Alternative Booking Options */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold text-white">
+                  {isRTL ? "طرق أخرى للحجز" : "Alternative Booking Options"}
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <motion.a
+                    href="https://cal.com/arabic-ai-voice-agent"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="flex items-center gap-3 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 hover:border-blue-500/40 transition-all text-white"
+                  >
+                    <Calendar className="h-5 w-5 text-blue-400" />
+                    <div>
+                      <div className="font-medium">
+                        {isRTL ? "احجز مباشرة" : "Book Directly"}
+                      </div>
+                      <div className="text-sm text-gray-400">cal.com</div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-blue-400 ml-auto" />
+                  </motion.a>
+
+                  <motion.a
+                    href="mailto:demo@nabratiai.com?subject=Demo Request"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="flex items-center gap-3 p-4 rounded-xl bg-green-500/10 border border-green-500/20 hover:border-green-500/40 transition-all text-white"
+                  >
+                    <MessageCircle className="h-5 w-5 text-green-400" />
+                    <div>
+                      <div className="font-medium">
+                        {isRTL ? "راسلنا" : "Email Us"}
+                      </div>
+                      <div className="text-sm text-gray-400">demo@nabratiai.com</div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-green-400 ml-auto" />
+                  </motion.a>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* What to Expect */}
+            <motion.div
+              initial={{ opacity: 0, x: isRTL ? -50 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <div>
+                <h2 className="text-3xl font-bold text-white mb-4">{t('demo.whatToExpect')}</h2>
+                <p className="text-gray-400">
+                  {isRTL 
+                    ? "عرض شخصي مدته 30 دقيقة مصمم خصيصاً لاحتياجات شركتك"
+                    : "A personalized 30-minute demo tailored to your company's needs"
+                  }
+                </p>
+              </div>
+
+              <div className="space-y-6">
+                {[
+                  {
+                    icon: Target,
+                    title: t('demo.personalizedDemo'),
+                    description: isRTL 
+                      ? "عرض مخصص يركز على صناعتك واحتياجاتك المحددة"
+                      : "Customized demo focused on your industry and specific needs",
+                    color: "text-blue-400",
+                    bgColor: "bg-blue-500/10"
+                  },
+                  {
+                    icon: Video,
+                    title: t('demo.liveDemo'),
+                    description: isRTL 
+                      ? "مشاهدة مباشرة لنبراتي AI وهو يتعامل مع السيناريوهات الحقيقية"
+                      : "Live demonstration of NabratiAI handling real-world scenarios",
+                    color: "text-green-400",
+                    bgColor: "bg-green-500/10"
+                  },
+                  {
+                    icon: MessageCircle,
+                    title: t('demo.qAndA'),
+                    description: isRTL 
+                      ? "جلسة أسئلة وأجوبة مع خبرائنا التقنيين"
+                      : "Q&A session with our technical experts",
+                    color: "text-purple-400",
+                    bgColor: "bg-purple-500/10"
+                  },
+                  {
+                    icon: ArrowRight,
+                    title: t('demo.nextSteps'),
+                    description: isRTL 
+                      ? "خطة واضحة للتنفيذ والبدء مع نبراتي AI"
+                      : "Clear roadmap for implementation and getting started",
+                    color: "text-amber-400",
+                    bgColor: "bg-amber-500/10"
+                  }
+                ].map((item, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                    whileHover={{ scale: 1.02, y: -5 }}
+                    className={`p-6 rounded-2xl ${item.bgColor} border border-white/10 hover:border-white/20 transition-all`}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className={`w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0`}>
+                        <item.icon className={`w-6 h-6 ${item.color}`} />
+                      </div>
+                      <div>
+                        <h3 className="text-white font-semibold mb-2">{item.title}</h3>
+                        <p className="text-gray-400 text-sm">{item.description}</p>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Trust Indicators */}
+              <div className="space-y-4">
+                <h3 className="text-xl font-bold text-white">{isRTL ? "لماذا تثق بنا؟" : "Why Trust Us?"}</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <motion.div 
+                    whileHover={{ scale: 1.05 }}
+                    className="p-4 rounded-xl bg-white/5 border border-white/10 text-center"
+                  >
+                    <Shield className="h-8 w-8 text-green-400 mx-auto mb-2" />
+                    <div className="text-lg font-bold text-white">100%</div>
+                    <p className="text-gray-400 text-xs">{isRTL ? "آمن" : "Secure"}</p>
+                  </motion.div>
+                  <motion.div 
+                    whileHover={{ scale: 1.05 }}
+                    className="p-4 rounded-xl bg-white/5 border border-white/10 text-center"
+                  >
+                    <Star className="h-8 w-8 text-yellow-400 mx-auto mb-2" />
+                    <div className="text-lg font-bold text-white">4.9/5</div>
+                    <p className="text-gray-400 text-xs">{isRTL ? "تقييم" : "Rating"}</p>
+                  </motion.div>
+                </div>
+              </div>
+
+              {/* Contact Info */}
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-500/20">
+                <h4 className="text-white font-semibold mb-4">
+                  {isRTL ? "تحتاج مساعدة؟" : "Need Help?"}
+                </h4>
+                <div className="space-y-3 text-sm">
+                  <div className="flex items-center gap-3 text-gray-300">
+                    <Phone className="h-4 w-4 text-blue-400" />
+                    <span>+966 53 123 5255</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-gray-300">
+                    <Globe className="h-4 w-4 text-green-400" />
+                    <span>demo@nabratiai.com</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-gray-300">
+                    <Clock className="h-4 w-4 text-purple-400" />
+                    <span>{t('contact.sundayThursday')}</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </div>

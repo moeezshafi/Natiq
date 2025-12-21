@@ -1,0 +1,20 @@
+# NabratiAI - Saudi Arabic Voice Agent Platform
+# https://nabratiai.com
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://nabratiai.com/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Disallow admin and API routes
+Disallow: /api/
+Disallow: /admin/
+
+# Allow important pages
+Allow: /
+Allow: /use-cases
+Allow: /book-demo
